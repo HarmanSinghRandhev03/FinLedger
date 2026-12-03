@@ -31,13 +31,23 @@ def add_expenses():
     if not os.path.exists(folder_name):
         os.mkdir(folder_name)
         print("The folder named My_Finance is created.")
-
     file_path_1 = os.path.join(folder_name, file_1)
 
-    with open(file_path_1, "a") as file_1:
-        json.dump(file_1, expense)
-        print("Expense added successfully!")
 
+    if os.path.exists(file_path_1) and os.path.getsize(file_path_1) > 0:
+        with open(file_path_1, "r") as f:
+            history = json.load(f)
+    else:
+        history = []
+
+
+    history.append(expense)
+
+
+    with open(file_path_1, "w") as f:
+        json.dump(history, f, indent=4)
+
+    print("Expense added successfully!")
 
 
 

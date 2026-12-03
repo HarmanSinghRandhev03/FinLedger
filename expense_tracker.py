@@ -1,10 +1,13 @@
 import json
 import datetime
 import csv
-import pathlib
+import os
 import sys
 
 expenses = []
+folder_name = "My_Finance"
+file_1 = "spendings.json"
+file_2 = "Recieved.json"
 
 def add_expenses():
     name = input("Enter your name: ")
@@ -24,7 +27,7 @@ def add_expenses():
     }
     expenses.append(expense)
 
-    # Fixed: Standardized to lowercase "tracker" to match loading function
+    
     with open("expense_tracker.txt", "a") as file:
         file.write(f"{name},{clean_time},{amount}\n")
 

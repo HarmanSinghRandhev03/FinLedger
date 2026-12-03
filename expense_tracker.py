@@ -1,10 +1,10 @@
 import json
 import datetime
-import csv
 import os
 import sys
 
 expenses = []
+incomes = []
 folder_name = "My_Finance"
 file_1 = "spendings.json"
 file_2 = "Recieved.json"
@@ -48,6 +48,48 @@ def add_expenses():
         json.dump(history, f, indent=4)
 
     print("Expense added successfully!")
+
+
+def add_incomes():
+    name = input("Enter your name: ")
+    
+    try:
+        amount = float(input("Enter the money recieved: "))
+    except ValueError:
+        print("Recieved amount should be a number.")
+
+    today = datetime.datetime.today()
+    clean_time = today.strftime("%d-%m-%y %I-%M-%S %p")
+    income = {
+        "name" : name,
+        "date" : clean_time,
+        "income" : amount
+    }
+    incomes.append(income)
+    if not os.path.exists(folder_name):
+            os.mkdir(folder_name)
+            print("The folder named My_Finance is created.")
+    file_path_2 = os.path.join(folder_name, file_2)
+
+    if os.path.exists(file_path_2) and os.path.getsize(file_path_2) > 0:
+        with open(file_path_2, "r") as f:
+            history = json.load(f)
+    else:
+        history = []
+    
+    
+    history.append(income)
+    
+    
+    with open(file_path_2, "w") as f:
+        json.dump(history, f, indent=4)
+    
+    print("Income added successfully!")
+
+
+
+
+        
 
 
 

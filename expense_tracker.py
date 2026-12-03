@@ -28,12 +28,16 @@ def add_expenses():
     expenses.append(expense)
 
     
-    with open("expense_tracker.txt", "a") as file:
-        file.write(f"{name},{clean_time},{amount}\n")
+    if not os.path.exists(folder_name):
+        os.mkdir(folder_name)
+        print("The folder named My_Finance is created.")
 
-    print("Expense added successfully!")
+    file_path_1 = os.path.join(folder_name, file_1)
+    file_path_2 = os.path.join(folder_name,file_2)
 
+    
 
+    
 def show_expenses():
     if len(expenses) == 0:
         print("No expense record available.")

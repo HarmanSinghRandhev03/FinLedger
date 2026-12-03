@@ -40,9 +40,7 @@ def add_expenses():
     else:
         history = []
 
-
     history.append(expense)
-
 
     with open(file_path_1, "w") as f:
         json.dump(history, f, indent=4)
@@ -86,11 +84,13 @@ def add_incomes():
     
     print("Income added successfully!")
 
-
-
-
+def show_incomes():
+    if len(incomes) == 0:
+        print("No income record available. ")
+        return
+    for income in incomes:
+        print(f"Name: {income['name']} | Date: {income['date']} | Income: {income['income']}")
         
-
 
 
 def show_expenses():

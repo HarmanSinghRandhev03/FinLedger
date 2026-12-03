@@ -34,10 +34,10 @@ def add_expenses():
 
     file_path_1 = os.path.join(folder_name, file_1)
 
-    with open(file_path_1, "a") as file:
-        add_in_file_1 = json.dump(file_1, expense)
+    with open(file_path_1, "a") as file_1:
+        json.dump(file_1, expense)
         print("Expense added successfully!")
-        
+
 
 
 

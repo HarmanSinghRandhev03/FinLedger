@@ -112,15 +112,15 @@ def load_data():
     except FileNotFoundError:
         pass
 
-
-# Load previous records right when the program starts
 load_data()
 
 while True:
     print("\nExpense Tracker")
-    print("1. Add expense")
-    print("2. View expense")
-    print("3. Exit")
+    print("1. Add a spent amount")
+    print("2. View amount spent")
+    print("3. Add a recieved amount")
+    print("4. View a recieved amount")
+    print("5. Exit")
 
     options = input("Enter your option: ")
 
@@ -129,7 +129,12 @@ while True:
     elif options == "2":
         show_expenses()
     elif options == "3":
-        print("Goodbye!")
-        break
+        add_incomes()
+    elif options == "4":
+        show_incomes()
+    elif options == "5":
+        print("Thank You for using the Expense Tracker.")
     else:
-        print("Invalid Option.")
+        print("Invalid option.")
+
+

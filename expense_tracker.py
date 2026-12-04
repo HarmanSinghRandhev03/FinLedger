@@ -1,6 +1,7 @@
 import json
 import datetime
 import os
+import csv
 import sys
 
 expenses = []
@@ -118,6 +119,29 @@ def convert_to_csv():
     json_path_1 = os.path.join("My_Finance", "spendings.json")
     csv_path_1 = os.path.join("My_Finance", "spendings.csv")
     json_path_2 = os.path.join("My_Finance", "received.json")
+    csv_path_2 = os.path.join("My-Finance", "received.csv")
+
+    if not os.path.exists(json_path_1) or os.path.getsize(json_path_1) == 0:
+        print("No expense data available!")
+        return
+
+    with open(json_path_1, "r") as jf1:
+        expense_data = json.load(jf1)
+
+    headers = expense_data[0].keys()
+
+    if not os.path.exists(csv_path_1)
+        with open(csv_path_1, "w", newline="") as cf1:
+            write = csv.DictWriter(cf1, fieldname = headers)
+            write.writeheader()
+            write.writerows(expense_data)
+
+
+    if not os.path.exists(json_path_2) or os.path.getsize(json_path_2) == 0:
+        print("No income data available!")
+        return
+
+    
 
 while True:
     print("\nExpense Tracker")

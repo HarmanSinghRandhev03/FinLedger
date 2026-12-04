@@ -101,20 +101,16 @@ def show_expenses():
         print(f"Name: {expense['name']} | Date: {expense['date']} | Expense: {expense['expense']}")
 
 
-def load_data():
-    try:
-        with open("spendings.json", "r") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        pass
+def load_data(filename):
+  file_path = os.path.join(folder_name, filename)
+  if os.path.exists(file_path) and os.path.getsize(file_path) > 0:
+    with open(file_path, "r") as file:
+      return json.load(file)
+  return []
 
-    try:
-        with open("recieved.json", "r") as file:
-            return json.load(file)
-    except FileNotFoundError:
-        pass
 
-load_data()
+expenses = load_data(file_1)
+incomes = load_data(file_2)
 
 
 def export_unified_csv():

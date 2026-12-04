@@ -128,20 +128,42 @@ def convert_to_csv():
     with open(json_path_1, "r") as jf1:
         expense_data = json.load(jf1)
 
-    headers = expense_data[0].keys()
+    eheaders = expense_data[0].keys()
 
-    if not os.path.exists(csv_path_1)
+    if not os.path.exists(csv_path_1):
         with open(csv_path_1, "w", newline="") as cf1:
-            write = csv.DictWriter(cf1, fieldname = headers)
+            write = csv.DictWriter(cf1, fieldname = eheaders)
             write.writeheader()
             write.writerows(expense_data)
+        print("Created a csv file for expense record.", csv_path_1)
 
+    else:
+        with open(csv_path_1, "a", newline="") as cf1:
+            write = csv.DictWriter(cf1, fieldnames= eheaders)
+            write.writerows(expense_data)  
+    print("Appended data to existing CSV:", csv_path_1)    
 
     if not os.path.exists(json_path_2) or os.path.getsize(json_path_2) == 0:
         print("No income data available!")
         return
 
+    with open(json_path_2, "r") as jf2:
+            income_data = json.load(jf2)
+
+    iheaders = income_data[0].keys()
+
+    if not os.path.exists(csv_path_2):
+            with open(csv_path_2, "w", newline="") as cf2:
+                writer = csv.DictWriter(cf2, fieldname = iheaders)
+                writer.writeheader()
+                writer.writerows(income_data)
+            print("Created a csv file for expense record.", csv_path_2)
     
+    else:
+            with open(csv_path_2, "a", newline="") as cf2:
+                writer = csv.DictWriter(cf2, fieldnames= eheaders)
+                writer.writerows(income_data)  
+    print("Appended data to existing CSV:", csv_path_2)    
 
 while True:
     print("\nExpense Tracker")

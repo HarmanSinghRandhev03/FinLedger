@@ -7,7 +7,7 @@ expenses = []
 incomes = []
 folder_name = "My_Finance"
 file_1 = "spendings.json"
-file_2 = "Recieved.json"
+file_2 = "recieved.json"
 
 def add_expenses():
     name = input("Enter your name: ")
@@ -107,12 +107,17 @@ def load_data():
         pass
 
     try:
-        with open("Recieved.json", "r") as file:
+        with open("recieved.json", "r") as file:
             return json.load(file)
     except FileNotFoundError:
         pass
 
 load_data()
+
+def convert_to_csv():
+    json_path_1 = os.path.join("My_Finance", "spendings.json")
+    csv_path_1 = os.path.join("My_Finance", "spendings.csv")
+    json_path_2 = os.path.join("My_Finance", "received.json")
 
 while True:
     print("\nExpense Tracker")

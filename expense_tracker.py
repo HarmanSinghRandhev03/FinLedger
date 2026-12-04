@@ -75,14 +75,13 @@ def add_incomes():
     else:
         history = []
     
-    
     history.append(income)
-    
     
     with open(file_path_2, "w") as f:
         json.dump(history, f, indent=4)
     
     print("Income added successfully!")
+
 
 def show_incomes():
     if len(incomes) == 0:
@@ -92,7 +91,6 @@ def show_incomes():
         print(f"Name: {income['name']} | Date: {income['date']} | Income: {income['income']}")
         
 
-
 def show_expenses():
     if len(expenses) == 0:
         print("No expense record available.")
@@ -101,38 +99,22 @@ def show_expenses():
         print(f"Name: {expense['name']} | Date: {expense['date']} | Expense: {expense['expense']}")
 
 
-def load_Expenses():
+def load_data():
     try:
-        with open("expense_tracker.txt", "r") as file:
-            for line in file:
-                cleaned_line = line.strip()
-                if not cleaned_line:
-                    continue  # Skip blank lines safely
-                
-                # Split elements by a comma
-                parts = cleaned_line.split(",")
-                
-                # Check if the line actually has exactly 3 sections (Name, Date, Amount)
-                if len(parts) == 3:
-                    name, clean_time, amount = parts
-                    try:
-                        expense = {
-                            "name" : name.strip(),
-                            "date" : clean_time,
-                            "expense": float(amount.strip())
-                        }
-                        expenses.append(expense)
-                    except ValueError:
-                        print(f"Skipping line with invalid amount number: {cleaned_line}")
-                else:
-                    print(f"Skipping badly formatted line (missing commas): {cleaned_line}")
+        with open("spendings.json", "r") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        pass
 
+    try:
+        with open("Recieved.json", "r") as file:
+            return json.load(file)
     except FileNotFoundError:
         pass
 
 
 # Load previous records right when the program starts
-load_Expenses()
+load_data()
 
 while True:
     print("\nExpense Tracker")

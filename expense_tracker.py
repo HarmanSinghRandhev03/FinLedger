@@ -162,7 +162,8 @@ while True:
     print("2. View amount spent")
     print("3. Add a recieved amount")
     print("4. View a recieved amount")
-    print("5. Exit")
+    print("5. View the finance in a csv file")
+    print("6. Exit.")
 
     options = input("Enter your option: ")
 
@@ -175,7 +176,10 @@ while True:
     elif options == "4":
         show_incomes()
     elif options == "5":
-        print("Thank You for using the Expense Tracker.")
+        export_unified_csv()
+    elif options == "6":
+        print("Thank You for using FinLedger")
+        break
     else:
         print("Invalid option.")
 

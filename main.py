@@ -2,10 +2,7 @@ import json
 import datetime
 import os
 import csv
-import sys
 
-expenses = []
-incomes = []
 folder_name = "My_Finance"
 file_1 = "spendings.json"
 file_2 = "recieved.json"
@@ -115,7 +112,7 @@ incomes = load_data(file_2)
 
 def export_unified_csv():
   json_path_1 = os.path.join("My_Finance", "spendings.json")
-  json_path_2 = os.path.join("My_Finance", "Recieved.json")
+  json_path_2 = os.path.join("My_Finance", "recieved.json")
   csv_path = os.path.join("My_Finance", "finance_report.csv")
 
   combined_records = []
